@@ -4,4 +4,4 @@ A single-page history project about the fire that destroyed the historic center 
 
 The whole site is `index.html`. Open it in a browser to view it, or edit it in any text editor. Footnotes and the bibliography are at the bottom of the page.
 
-Images are public-domain photographs and drawings from 1917 and 1918, loaded from Wikimedia Commons.
+The `images` folder holds public-domain photographs and drawings from 1917 and 1918, taken from Wikimedia Commons. Credits are in the captions on the page.
