@@ -290,7 +290,251 @@
     font-size: 0.85rem;
     color: var(--muted);
   }
+  /* ---------- Interactive pieces ---------- */
+  :root {
+    --m-sea: #b9c9ce;
+    --m-land: #e3d8c2;
+    --m-city: #f3ead9;
+    --m-block: #dccfb7;
+    --m-street: #d9ccb3;
+    --m-wall: #8a7a66;
+    --m-ink: #2a221c;
+    --m-halo: #f3ead9;
+    --m-char: #2b1c16;
+    --m-glow: #ff6a1f;
+    --s1: #257de0;
+    --s2: #f47230;
+    --s3: #00b894;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --m-sea: #26373e;
+      --m-land: #342c25;
+      --m-city: #4a4036;
+      --m-block: #3a3129;
+      --m-street: #5c5144;
+      --m-wall: #a39380;
+      --m-ink: #f1e8d8;
+      --m-halo: #2a231d;
+      --m-char: #0d0806;
+      --m-glow: #ff7a2e;
+      --s1: #338ced;
+      --s2: #e76624;
+      --s3: #00a888;
+    }
+  }
+
+  /* Scrolling fire map */
+  .scrolly {
+    margin: 2.5rem calc(50% - min(36rem, 50vw - 1.25rem));
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(15rem, 1fr);
+    gap: 0 2.5rem;
+  }
+  .scrolly-graphic {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.7rem;
+  }
+  .hud {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 0.3rem 1rem;
+    font-family: var(--sans);
+    width: min(100%, calc((100vh - 9rem) * 760 / 530));
+    margin: 0 auto;
+  }
+  .hud-time { font-weight: 700; font-size: 1.05rem; }
+  .hud-hours { font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .hud-bar { grid-column: 1 / -1; height: 4px; background: var(--rule); }
+  .hud-bar i { display: block; height: 100%; width: 100%; background: var(--ember); transform-origin: left center; }
+  svg.firemap {
+    display: block;
+    aspect-ratio: 760 / 530;
+    width: min(100%, calc((100vh - 9rem) * 760 / 530));
+    height: auto;
+    margin: 0 auto;
+    border: 1px solid var(--rule);
+    background: var(--m-sea);
+  }
+  .fm-label {
+    font: 600 19px var(--sans);
+    fill: var(--m-ink);
+    paint-order: stroke;
+    stroke: var(--m-halo);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+  .fm-label.soft { font-weight: 400; font-style: italic; letter-spacing: 0.08em; stroke-width: 0; opacity: 0.75; }
+  .fm-dot { fill: var(--m-ink); stroke: var(--m-halo); stroke-width: 2.5px; }
+  .fm-pulse { fill: none; stroke: var(--m-glow); stroke-width: 3px; }
+  .fm-glow { mix-blend-mode: normal; }
+  @media (prefers-reduced-motion: no-preference) {
+    .fm-pulse circle { animation: fm-pulse 1.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+    .fm-glow { animation: fm-flicker 1.1s ease-in-out infinite alternate; }
+  }
+  @keyframes fm-pulse { from { transform: scale(0.45); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+  @keyframes fm-flicker { from { filter: brightness(0.92); } to { filter: brightness(1.12); } }
+
+  .scrolly-steps { list-style: none; margin: 0; padding: 0; }
+  .step {
+    min-height: 78vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 1.25rem;
+    border-left: 2px solid var(--rule);
+    transition: opacity 0.3s, border-color 0.3s;
+  }
+  .step time {
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ember);
+  }
+  .step p { margin: 0.2rem 0 0; font-size: 1.2rem; line-height: 1.5; }
+  .js .step { opacity: 0.3; }
+  .js .step.is-active { opacity: 1; border-left-color: var(--ember); }
+
+  @media (max-width: 57.99rem) {
+    .scrolly { display: block; }
+    .scrolly-graphic {
+      height: auto;
+      z-index: 5;
+      margin: 0 -1.25rem;
+      padding: 0.6rem 1.25rem 0.7rem;
+      background: var(--paper);
+      border-bottom: 1px solid var(--rule);
+      gap: 0.45rem;
+    }
+    .hud, svg.firemap { width: min(100%, calc(42vh * 760 / 530)); }
+    .hud-time { font-size: 0.95rem; }
+    .step { min-height: 62vh; justify-content: flex-start; padding-top: 2.2rem; }
+    .step p { font-size: 1.1rem; }
+    .js .step { opacity: 1; }
+  }
+  html:not(.js) .scrolly-graphic { position: static; height: auto; }
+  html:not(.js) .step { min-height: 0; padding-bottom: 1.2rem; }
+  html:not(.js) .hud { display: none; }
+
+  /* People chart */
+  .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; overflow: hidden; margin: 0 0 1rem; }
+  .seg[hidden] { display: none; }
+  .seg button {
+    font: 600 0.82rem var(--sans);
+    color: var(--muted);
+    background: transparent;
+    border: 0;
+    padding: 0.4rem 0.9rem;
+    cursor: pointer;
+  }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .seg button:focus-visible, .legend button:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
+  .dots-plot { position: relative; }
+  .dots-plot svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .dots-plot circle { transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.25s; }
+  .dots-plot .g0 { fill: var(--s1); }
+  .dots-plot .g1 { fill: var(--s2); }
+  .dots-plot .g2 { fill: var(--s3); }
+  .dots-plot svg[data-hl="0"] circle:not(.g0),
+  .dots-plot svg[data-hl="1"] circle:not(.g1),
+  .dots-plot svg[data-hl="2"] circle:not(.g2) { opacity: 0.18; }
+  .dots-tip {
+    position: absolute;
+    pointer-events: none;
+    background: var(--ink);
+    color: var(--paper);
+    font: 0.8rem/1.35 var(--sans);
+    padding: 0.4rem 0.6rem;
+    border-radius: 4px;
+    white-space: nowrap;
+    transform: translate(-50%, calc(-100% - 12px));
+    opacity: 0;
+    transition: opacity 0.15s;
+    z-index: 2;
+  }
+  .dots-tip.on { opacity: 1; }
+  .legend { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; font-family: var(--sans); font-size: 0.9rem; }
+  .legend button {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    background: none;
+    border: 0;
+    padding: 0.15rem 0;
+    font: inherit;
+    color: var(--ink);
+    cursor: default;
+    text-align: left;
+  }
+  .legend i { width: 0.7rem; height: 0.7rem; border-radius: 50%; display: inline-block; flex: none; transform: translateY(0.05rem); }
+  .legend b { font-variant-numeric: tabular-nums; }
+  .legend span { color: var(--muted); }
+  @media (prefers-reduced-motion: reduce) {
+    .dots-plot circle, .step { transition: none; }
+  }
+
+  /* Before and after slider */
+  .ba {
+    --pos: 42%;
+    position: relative;
+    aspect-ratio: 800 / 440;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    background: var(--m-block);
+    touch-action: pan-y;
+    cursor: ew-resize;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .ba svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .ba-before { display: none; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+  .js .ba-before { display: block; }
+  .ba-street { stroke: var(--m-city); fill: none; stroke-linecap: round; }
+  .ba-open { fill: var(--m-city); }
+  .ba-label { font: 600 21px var(--sans); fill: var(--m-ink); paint-order: stroke; stroke: var(--m-block); stroke-width: 5px; stroke-linejoin: round; }
+  .ba-heads {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font: 600 0.75rem var(--sans);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ember);
+    margin-bottom: 0.45rem;
+  }
+  .ba-handle { display: none; position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: var(--ember); pointer-events: none; }
+  .js .ba-handle { display: block; }
+  .ba-handle::after {
+    content: "\2194";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2.4rem;
+    height: 2.4rem;
+    margin: -1.2rem 0 0 -1.2rem;
+    border-radius: 50%;
+    background: var(--ember);
+    color: #fff;
+    font: 700 1.1rem/2.4rem var(--sans);
+    text-align: center;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  }
+  .ba input[type="range"] { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; margin: 0; }
+  .ba:focus-within .ba-handle::after { outline: 3px solid var(--ink); outline-offset: 2px; }
+  html:not(.js) .ba-heads .l { visibility: hidden; }
+
   @media print {
+    .scrolly { display: block; margin-inline: 0; }
+    .scrolly-graphic { position: static; height: auto; }
+    .step { min-height: 0; opacity: 1 !important; padding-bottom: 0.8rem; }
     nav.contents { display: none; }
     body { font-size: 11pt; }
   }
@@ -350,15 +594,81 @@
     <p>The fire began on the afternoon of Saturday, 18 August 1917, in a small house occupied by refugees at 3 Olympiados Street, in the Mevlane quarter between the city center and the Upper Town. The usual account is that a spark from a kitchen fire landed in a pile of straw next door.<sup><a href="#n4" id="r4">4</a></sup> Local legend is more specific and says a war refugee was roasting eggplants when the coals overturned.<sup><a href="#n5" id="r5">5</a></sup></p>
     <p>Everything was in place for a small fire to become a catastrophe. A strong wind was blowing, the city had almost no water to spare, its firefighting services were weak, and the Allied troops who tried to help could not contain the flames.<sup><a href="#n6" id="r6">6</a></sup></p>
 
-    <ol class="timeline">
-      <li><time>Saturday 18 August, afternoon</time><p>Fire starts in a refugee house on Olympiados Street and spreads downhill on the wind.</p></li>
-      <li><time>About 11 p.m.</time><p>The flames reach the bazaar, the commercial heart of the old city.</p></li>
-      <li><time>Overnight</time><p>The wind strengthens and drives the fire toward the center.</p></li>
-      <li><time>Sunday 19 August, morning</time><p>The fire reaches the quays. People sheltering on the waterfront are moved out of the city.</p></li>
-      <li><time>Around noon</time><p>The flames approach the church of Hagia Sophia, pass around it, and turn east.</p></li>
-      <li><time>Sunday evening</time><p>The fire burns itself out, 32 hours after it began.</p></li>
-    </ol>
-    <p class="small">Timeline after Pailh&egrave;s.<sup><a href="#n6" id="r6b">6</a></sup></p>
+    <p>Scroll to follow the fire across the city.</p>
+
+    <div class="scrolly" id="firemap">
+      <div class="scrolly-graphic">
+        <div class="hud" aria-hidden="true">
+          <div class="hud-time">Saturday afternoon</div>
+          <div class="hud-hours">about hour <b>0</b> of 32</div>
+          <div class="hud-bar"><i></i></div>
+        </div>
+        <svg class="firemap" viewBox="0 0 760 530" role="img" aria-labelledby="fm-title fm-desc">
+          <title id="fm-title">Map of the fire spreading across Thessaloniki, 18 and 19 August 1917</title>
+          <desc id="fm-desc">Schematic map of the walled city with the sea at the bottom. The burned area grows from Olympiados Street in the northwest corner, down through the bazaar to the quays, then east along the waterfront toward the White Tower, passing around the church of Hagia Sophia. The Upper Town is not burned.</desc>
+          <defs>
+            <clipPath id="fm-zone"><path d="M59,218 L117,195 L198,160 L280,172 L354,185 L361,228 L380,270 L436,260 L494,264 L543,296 L579,335 L533,361 L442,403 L358,445 L325,458 L273,432 L202,432 L150,406 L111,351 L78,293 Z"/></clipPath>
+            <clipPath id="fm-city"><path d="M59,143 L117,78 L182,0 L416,0 L481,78 L533,169 L579,260 L624,335 L579,335 L533,361 L442,403 L358,445 L325,458 L312,468 L290,478 L182,520 L163,432 L104,364 L59,267 L46,228 Z"/></clipPath>
+            <filter id="fm-rough" filterUnits="userSpaceOnUse" x="0" y="0" width="760" height="530">
+              <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="18"/>
+            </filter>
+            <filter id="fm-blur" filterUnits="userSpaceOnUse" x="0" y="0" width="760" height="530">
+              <feGaussianBlur stdDeviation="7"/>
+            </filter>
+          </defs>
+
+          <!-- land, city, streets -->
+          <path fill="var(--m-land)" d="M0,0 H760 V312 L700,325 L624,338 L579,335 L533,361 L442,403 L358,445 L325,458 L312,468 L290,478 L182,520 L165,530 H0 Z"/>
+          <path fill="var(--m-city)" d="M59,143 L117,78 L182,0 L416,0 L481,78 L533,169 L579,260 L624,335 L579,335 L533,361 L442,403 L358,445 L325,458 L312,468 L290,478 L182,520 L163,432 L104,364 L59,267 L46,228 Z"/>
+          <g class="fm-streets" clip-path="url(#fm-city)" stroke="var(--m-street)" stroke-width="2"></g>
+          <line x1="120" y1="383" x2="558" y2="219" stroke="var(--m-street)" stroke-width="5"/>
+          <g stroke="var(--m-land)" stroke-width="9" stroke-linecap="square">
+            <line x1="300" y1="476" x2="316" y2="506"/>
+            <line x1="258" y1="492" x2="274" y2="522"/>
+          </g>
+          <path fill="none" stroke="var(--m-wall)" stroke-width="3" stroke-linejoin="round" d="M163,432 L104,364 L59,267 L46,228 L59,143 L117,78 L182,0 M416,0 L481,78 L533,169 L579,260 L624,335"/>
+
+          <!-- the fire -->
+          <g clip-path="url(#fm-zone)">
+            <g class="fm-glow" fill="var(--m-glow)" filter="url(#fm-blur)" style="opacity:0"></g>
+            <g class="fm-char" fill="var(--m-char)" filter="url(#fm-rough)"></g>
+            <path class="fm-final" fill="var(--m-char)" d="M59,218 L117,195 L198,160 L280,172 L354,185 L361,228 L380,270 L436,260 L494,264 L543,296 L579,335 L533,361 L442,403 L358,445 L325,458 L273,432 L202,432 L150,406 L111,351 L78,293 Z"/>
+          </g>
+          <circle cx="452" cy="300" r="12" fill="var(--m-city)"/>
+
+          <!-- places -->
+          <text class="fm-label soft" x="250" y="72">UPPER TOWN</text>
+          <text class="fm-label soft" x="520" y="470">THERMAIC GULF</text>
+          <text class="fm-label soft" x="336" y="512">PORT</text>
+          <text class="fm-label soft" transform="rotate(-20.5 478 226)" x="478" y="226" style="font-size:15px">VIA EGNATIA</text>
+
+          <circle class="fm-dot" cx="95" cy="213" r="5"/>
+          <text class="fm-label" x="74" y="186">Olympiados Street</text>
+          <circle class="fm-dot" cx="304" cy="204" r="5"/>
+          <text class="fm-label" x="316" y="198">Saint Demetrios</text>
+          <circle class="fm-dot" cx="290" cy="325" r="5"/>
+          <text class="fm-label" x="216" y="318">Bazaar</text>
+          <circle class="fm-dot" cx="452" cy="300" r="5"/>
+          <text class="fm-label" x="466" y="294">Hagia Sophia</text>
+          <text class="fm-label" x="372" y="462">Quays</text>
+          <circle class="fm-dot" cx="624" cy="338" r="6"/>
+          <text class="fm-label" x="636" y="364">White Tower</text>
+
+          <g class="fm-pulse" style="display:none"><circle r="17"/></g>
+        </svg>
+      </div>
+
+      <ol class="scrolly-steps">
+        <li class="step"><time>Saturday 18 August, afternoon</time><p>Fire starts in a refugee house on Olympiados Street and spreads downhill on the wind.</p></li>
+        <li class="step"><time>About 11 p.m.</time><p>The flames reach the bazaar, the commercial heart of the old city.</p></li>
+        <li class="step"><time>Overnight</time><p>The wind strengthens and drives the fire toward the center.</p></li>
+        <li class="step"><time>Sunday 19 August, morning</time><p>The fire reaches the quays. People sheltering on the waterfront are moved out of the city.</p></li>
+        <li class="step"><time>Around noon</time><p>The flames approach the church of Hagia Sophia, pass around it, and turn east.</p></li>
+        <li class="step"><time>Sunday evening</time><p>The fire burns itself out, 32 hours after it began.</p></li>
+      </ol>
+    </div>
+    <p class="small">Schematic map. The outline of the burned zone follows a French map printed in 1917, <a href="https://commons.wikimedia.org/wiki/File:Thessaloniki_Fire_1917_Map.jpg"><i>Quartiers de Salonique d&eacute;truits par l'incendie des 18-19 ao&ucirc;t 1917</i></a>, and the six timed stages follow Pailh&egrave;s.<sup><a href="#n6" id="r6b">6</a></sup> The spread between stages and the hour count are approximate.</p>
 
     <figure>
       <img src="images/residents-cart.jpg"
@@ -377,21 +687,22 @@
     <div class="panel">
       <h3>Who lost their homes</h3>
       <p class="sub">People left homeless, by community, as reported in the city's newspapers in 1917</p>
-      <div class="bars">
-        <div class="row">
-          <div class="label"><span>Jewish</span><b>52,000</b></div>
-          <div class="track"><div class="fill" style="width:100%"></div></div>
+      <div id="dots">
+        <div class="seg" role="group" aria-label="Arrange the dots" hidden>
+          <button type="button" data-mode="mixed" aria-pressed="true">One crowd</button>
+          <button type="button" data-mode="sorted" aria-pressed="false">By community</button>
         </div>
-        <div class="row">
-          <div class="label"><span>Muslim</span><b>11,000</b></div>
-          <div class="track"><div class="fill" style="width:21.2%"></div></div>
+        <div class="dots-plot">
+          <svg viewBox="0 0 800 400" role="img" aria-label="730 dots, each standing for 100 people left homeless: 520 Jewish, 110 Muslim, and 100 Orthodox Christian."></svg>
+          <div class="dots-tip" aria-hidden="true"></div>
         </div>
-        <div class="row">
-          <div class="label"><span>Orthodox Christian</span><b>10,000</b></div>
-          <div class="track"><div class="fill" style="width:19.2%"></div></div>
-        </div>
+        <ul class="legend">
+          <li><button type="button" data-g="0"><i style="background:var(--s1)"></i>Jewish <b>52,000</b> <span>71%</span></button></li>
+          <li><button type="button" data-g="1"><i style="background:var(--s2)"></i>Muslim <b>11,000</b> <span>15%</span></button></li>
+          <li><button type="button" data-g="2"><i style="background:var(--s3)"></i>Orthodox Christian <b>10,000</b> <span>14%</span></button></li>
+        </ul>
       </div>
-      <p class="src">Source: Pailh&egrave;s, para. 12.<sup><a href="#n8" id="r8">8</a></sup></p>
+      <p class="src">Each dot stands for 100 people. The newspaper counts add up to 73,000, slightly more than the 72,000 total given above. Source: Pailh&egrave;s, para. 12.<sup><a href="#n8" id="r8">8</a></sup></p>
     </div>
 
     <p>Seven out of every ten people made homeless were Jewish. The community lost far more than houses. Thirty-two synagogues burned, along with ten rabbinical libraries, eight Jewish schools, the communal archives, and many charities, businesses, and clubs.<sup><a href="#n9" id="r9">9</a></sup> A local teacher wrote afterward that of the community's former grandeur, &ldquo;nothing remained but mountains of ashes.&rdquo;<sup><a href="#n9" id="r9b">9</a></sup></p>
@@ -437,6 +748,57 @@
     <h2><span class="num">Five</span>The new plan</h2>
     <p>H&eacute;brard had won the Prix de Rome and made his name studying Diocletian's palace at Split, and he brought to Thessaloniki the formal language of French city planning.<sup><a href="#n15" id="r15">15</a></sup> The plan divided the city into three zones. The west was given to the port, warehouses, factories, and workers' housing. The center, on the site of the burned old town, became the commercial and administrative core. The east was reserved for middle-class housing, connected to the center by gardens that were meant to hold a future university.<sup><a href="#n16" id="r16">16</a></sup></p>
     <p>The winding lanes of the Ottoman city were replaced by a grid of straight streets, diagonals, and squares arranged to frame the city's Byzantine churches. The old east to west road, the Via Egnatia, kept its course. At right angles to it H&eacute;brard drew a grand new axis running from the sea up toward the hill: the avenue and square that today carry the name of Aristotle. He is said to have modeled the square on the Piazzetta in Venice.<sup><a href="#n17" id="r17">17</a></sup></p>
+
+    <figure>
+      <div class="ba-heads" aria-hidden="true"><span class="l">&larr; Before the fire</span><span>The 1918 plan &rarr;</span></div>
+      <div class="ba" id="ba">
+        <svg class="ba-after" viewBox="0 0 800 440" preserveAspectRatio="none" role="img" aria-label="Diagram of the 1918 plan for the city center: a regular grid of streets, a wide central axis running from a square on the seafront up across the Via Egnatia to a planned civic square, a diagonal avenue, and open squares around Hagia Sophia and Saint Demetrios.">
+          <rect width="800" height="440" fill="var(--m-block)"/>
+          <g class="ba-street" stroke-width="6">
+            <path d="M0,40 H800 M0,95 H800 M0,214 H800 M0,335 H800"/>
+            <path d="M50,0 V392 M100,0 V392 M150,0 V392 M200,0 V392 M250,0 V392 M300,0 V392 M350,0 V392 M450,0 V392 M500,0 V392 M550,0 V392 M600,0 V392 M650,0 V392 M700,0 V392 M750,0 V392"/>
+            <path d="M640,262 L800,372" stroke-width="8"/>
+          </g>
+          <rect class="ba-open" x="560" y="200" width="80" height="62"/>
+          <rect class="ba-open" x="420" y="18" width="80" height="54"/>
+          <rect class="ba-open" x="344" y="318" width="112" height="74"/>
+          <rect x="344" y="62" width="112" height="88" fill="var(--m-city)" fill-opacity="0.55" stroke="var(--ember)" stroke-width="2.5" stroke-dasharray="7 6"/>
+          <g class="ba-street">
+            <path d="M0,278 H800" stroke-width="9"/>
+            <path d="M0,150 H800" stroke-width="12"/>
+            <path d="M400,150 V392" stroke-width="24"/>
+            <path d="M0,392 H800" stroke-width="10"/>
+          </g>
+          <rect y="397" width="800" height="43" fill="var(--m-sea)"/>
+          <circle class="fm-dot" cx="600" cy="231" r="6"/>
+          <circle class="fm-dot" cx="460" cy="45" r="6"/>
+          <text class="ba-label" x="14" y="140">Via Egnatia</text>
+          <text class="ba-label" x="614" y="238">Hagia Sophia</text>
+          <text class="ba-label" x="474" y="52">Saint Demetrios</text>
+          <text class="ba-label" x="420" y="262">New central axis</text>
+          <text class="ba-label" x="466" y="116">Civic square, never built</text>
+        </svg>
+        <svg class="ba-before" viewBox="0 0 800 440" preserveAspectRatio="none" aria-hidden="true">
+          <rect width="800" height="440" fill="var(--m-block)"/>
+          <path id="ba-lanes" class="ba-street" stroke-width="3.2" d=""/>
+          <g class="ba-street">
+            <path d="M0,150 H800" stroke-width="7"/>
+            <path d="M0,392 H800" stroke-width="7"/>
+          </g>
+          <rect y="397" width="800" height="43" fill="var(--m-sea)"/>
+          <circle class="fm-dot" cx="600" cy="231" r="6"/>
+          <circle class="fm-dot" cx="460" cy="45" r="6"/>
+          <circle class="fm-dot" cx="300" cy="185" r="6"/>
+          <text class="ba-label" x="14" y="140">Via Egnatia</text>
+          <text class="ba-label" x="614" y="238">Hagia Sophia</text>
+          <text class="ba-label" x="474" y="52">Saint Demetrios</text>
+          <text class="ba-label" x="286" y="192" text-anchor="end">Bazaar</text>
+        </svg>
+        <div class="ba-handle"></div>
+        <input type="range" min="0" max="100" value="50" step="1" aria-label="Slide between the street pattern before the fire and the 1918 plan">
+      </div>
+      <figcaption>Drag the handle to compare. This is a simplified diagram, not a survey: the left side shows the kind of irregular lanes that filled the center before the fire, and the right side shows the main lines of H&eacute;brard's plan, with the sea at the bottom.</figcaption>
+    </figure>
 
     <figure>
       <img src="images/hebrard-square-1918.png"
@@ -523,6 +885,297 @@
     Elijah Owen. A project for History 232: Thessaloniki: A City and its Inhabitants. Last updated December 2026.
   </footer>
 </main>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  root.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var NS = 'http://www.w3.org/2000/svg';
+
+  function el(name, attrs, parent) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  // Small seeded random generator, so the page draws the same picture every time.
+  function rng(seed) {
+    return function () {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+  }
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  // Read a value off a list of [position, value] keyframes.
+  function keyed(keys, s) {
+    if (s <= keys[0][0]) return keys[0][1];
+    for (var i = 1; i < keys.length; i++) {
+      if (s <= keys[i][0]) {
+        var a = keys[i - 1], b = keys[i];
+        return a[1] + (b[1] - a[1]) * (s - a[0]) / (b[0] - a[0]);
+      }
+    }
+    return keys[keys.length - 1][1];
+  }
+
+  /* ---------- 1. The scrolling fire map ---------- */
+  var fire = document.getElementById('firemap');
+  if (fire) {
+    // Each entry is a patch of fire: where it is centered, and how big it is
+    // at each of the six stages (0 = Saturday afternoon ... 5 = Sunday evening).
+    var BURN = [
+      { x: 95,  y: 213, k: [[0, 7], [1, 120], [2, 175], [5, 190]] },
+      { x: 200, y: 250, k: [[0.15, 0], [1, 95], [2, 150]] },
+      { x: 290, y: 325, k: [[0.9, 0], [2, 95], [3, 140]] },
+      { x: 300, y: 215, k: [[1.1, 0], [2, 70], [3, 110]] },
+      { x: 330, y: 410, k: [[2, 0], [3, 75], [4, 120]] },
+      { x: 215, y: 410, k: [[2.4, 0], [3.2, 60], [4, 85]] },
+      { x: 420, y: 370, k: [[2.8, 0], [3.6, 60], [4, 95], [5, 125]] },
+      { x: 500, y: 315, k: [[3.9, 0], [4.5, 60], [5, 110]] },
+      { x: 560, y: 330, k: [[4.3, 0], [5, 60]] }
+    ];
+    var HOURS = [[0, 0], [1, 8], [2, 13], [3, 18], [4, 21], [5, 32]];
+    var LABELS = ['Saturday afternoon', 'Saturday, about 11 p.m.', 'Overnight',
+                  'Sunday morning', 'Sunday, around noon', 'Sunday evening'];
+    // Where to draw the pulsing ring at each stage (null = no ring).
+    var PLACES = [[95, 213], [290, 325], null, [400, 425], [452, 300], null];
+
+    var steps = [].slice.call(fire.querySelectorAll('.step'));
+    var graphic = fire.querySelector('.scrolly-graphic');
+    var glowG = fire.querySelector('.fm-glow');
+    var charG = fire.querySelector('.fm-char');
+    var finalZone = fire.querySelector('.fm-final');
+    var pulse = fire.querySelector('.fm-pulse');
+    var hudTime = fire.querySelector('.hud-time');
+    var hudHour = fire.querySelector('.hud-hours b');
+    var hudBar = fire.querySelector('.hud-bar i');
+    var wide = window.matchMedia('(min-width: 58rem)');
+
+    // Faint street grid, drawn parallel and at right angles to the Via Egnatia.
+    var streets = fire.querySelector('.fm-streets');
+    var ux = 0.937, uy = -0.349, vx = 0.349, vy = 0.937, bx = 340, by = 301;
+    [-250, -200, -150, -100, -50, 50, 95, 140].forEach(function (d) {
+      el('line', { x1: bx + vx * d - ux * 500, y1: by + vy * d - uy * 500,
+                   x2: bx + vx * d + ux * 500, y2: by + vy * d + uy * 500 }, streets);
+    });
+    for (var t = -276; t <= 290; t += 46) {
+      el('line', { x1: bx + ux * t - vx * 330, y1: by + uy * t - vy * 330,
+                   x2: bx + ux * t + vx * 220, y2: by + uy * t + vy * 220 }, streets);
+    }
+
+    var glows = BURN.map(function (b) { return el('circle', { cx: b.x, cy: b.y, r: 0 }, glowG); });
+    var chars = BURN.map(function (b) { return el('circle', { cx: b.x, cy: b.y, r: 0 }, charG); });
+    var lastActive = -1;
+
+    function render(s, active) {
+      BURN.forEach(function (b, i) {
+        var r = Math.max(0, keyed(b.k, s));
+        chars[i].setAttribute('r', r.toFixed(1));
+        glows[i].setAttribute('r', r > 0 ? (r + 11).toFixed(1) : 0);
+      });
+      finalZone.style.opacity = clamp((s - 4.5) / 0.4);
+      glowG.style.opacity = 1 - clamp((s - 4.55) / 0.4);
+      var h = Math.round(keyed(HOURS, s));
+      hudHour.textContent = h;
+      hudBar.style.transform = 'scaleX(' + (h / 32) + ')';
+      if (active !== lastActive) {
+        lastActive = active;
+        steps.forEach(function (st, i) { st.classList.toggle('is-active', i === active); });
+        hudTime.textContent = LABELS[active];
+        var p = PLACES[active];
+        if (p) {
+          pulse.style.display = '';
+          pulse.setAttribute('transform', 'translate(' + p[0] + ' ' + p[1] + ')');
+        } else {
+          pulse.style.display = 'none';
+        }
+      }
+    }
+
+    function update() {
+      var vh = window.innerHeight, ref;
+      if (wide.matches) {
+        ref = vh * 0.5;
+      } else {
+        // On a phone the map sits on top, so read the stage from the space below it.
+        var gb = graphic.getBoundingClientRect().bottom;
+        ref = Math.min(gb + (vh - gb) * 0.45, vh * 0.8);
+      }
+      var c = steps.map(function (st) {
+        var r = st.getBoundingClientRect();
+        return wide.matches ? r.top + r.height / 2 : r.top + 60;
+      });
+      var s = 0, last = c.length - 1;
+      if (ref >= c[last]) {
+        s = last;
+      } else if (ref > c[0]) {
+        for (var i = 0; i < last; i++) {
+          if (ref >= c[i] && ref < c[i + 1]) {
+            var f = clamp(((ref - c[i]) / (c[i + 1] - c[i]) - 0.2) / 0.6);
+            s = i + f * f * (3 - 2 * f);
+            break;
+          }
+        }
+      }
+      var active = Math.round(s);
+      render(reduce ? active : s, active);
+    }
+
+    var ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () { ticking = false; update(); });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+  }
+
+  /* ---------- 2. The chart of people ---------- */
+  var dots = document.getElementById('dots');
+  if (dots) {
+    var GROUPS = [
+      { name: 'Jewish', n: 520, people: '52,000', pct: '71%', start: 0 },
+      { name: 'Muslim', n: 110, people: '11,000', pct: '15%', start: 550 },
+      { name: 'Orthodox Christian', n: 100, people: '10,000', pct: '14%', start: 700 }
+    ];
+    var svg = dots.querySelector('svg');
+    var tip = dots.querySelector('.dots-tip');
+    var plot = dots.querySelector('.dots-plot');
+    var seg = dots.querySelector('.seg');
+    var rand = rng(1917);
+    var people = [];
+    GROUPS.forEach(function (g, gi) {
+      for (var i = 0; i < g.n; i++) people.push({ g: gi, k: i });
+    });
+    // Shuffle the seats for the "one crowd" view.
+    var seats = people.map(function (_, i) { return i; });
+    for (var i = seats.length - 1; i > 0; i--) {
+      var j = Math.floor(rand() * (i + 1));
+      var tmp = seats[i]; seats[i] = seats[j]; seats[j] = tmp;
+    }
+    people.forEach(function (d, i) {
+      var seat = seats[i];
+      d.mixed = [30 + Math.floor(seat / 20) * 20 + 10, (seat % 20) * 20 + 10];
+      d.sorted = [GROUPS[d.g].start + Math.floor(d.k / 20) * 20 + 10, (19 - d.k % 20) * 20 + 10];
+      d.node = el('circle', { r: 7.2, 'class': 'g' + d.g }, svg);
+      d.node.style.transitionDelay = Math.round(rand() * 350) + 'ms, 0ms';
+    });
+
+    var touched = false;
+    function setMode(mode) {
+      people.forEach(function (d) {
+        var p = d[mode];
+        d.node.style.transform = 'translate(' + p[0] + 'px,' + p[1] + 'px)';
+      });
+      [].forEach.call(seg.querySelectorAll('button'), function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-mode') === mode ? 'true' : 'false');
+      });
+    }
+    seg.hidden = false;
+    seg.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      touched = true;
+      setMode(b.getAttribute('data-mode'));
+    });
+    setMode(reduce ? 'sorted' : 'mixed');
+
+    // Sort the crowd the first time the chart scrolls into view.
+    if (!reduce && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) {
+          io.disconnect();
+          window.setTimeout(function () { if (!touched) setMode('sorted'); }, 1300);
+        }
+      }, { threshold: 0.6 });
+      io.observe(plot);
+    } else {
+      setMode('sorted');
+    }
+
+    function highlight(gi) {
+      if (gi === null) svg.removeAttribute('data-hl'); else svg.setAttribute('data-hl', gi);
+    }
+    svg.addEventListener('pointermove', function (e) {
+      var m = e.target.getAttribute && /g(\d)/.exec(e.target.getAttribute('class') || '');
+      if (!m) { highlight(null); tip.classList.remove('on'); return; }
+      var g = GROUPS[+m[1]], box = plot.getBoundingClientRect();
+      highlight(+m[1]);
+      tip.textContent = g.name + ': ' + g.people + ' people, ' + g.pct + ' of those left homeless';
+      var x = Math.min(Math.max(e.clientX - box.left, 120), box.width - 120);
+      tip.style.left = x + 'px';
+      tip.style.top = (e.clientY - box.top) + 'px';
+      tip.classList.add('on');
+    });
+    svg.addEventListener('pointerleave', function () { highlight(null); tip.classList.remove('on'); });
+    [].forEach.call(dots.querySelectorAll('.legend button'), function (b) {
+      var gi = +b.getAttribute('data-g');
+      b.addEventListener('pointerenter', function () { highlight(gi); });
+      b.addEventListener('pointerleave', function () { highlight(null); });
+      b.addEventListener('focus', function () { highlight(gi); });
+      b.addEventListener('blur', function () { highlight(null); });
+    });
+  }
+
+  /* ---------- 3. The before and after slider ---------- */
+  var ba = document.getElementById('ba');
+  if (ba) {
+    // Draw an irregular web of lanes for the "before" side.
+    var r2 = rng(1430), cols = 19, rows = 10, pts = [], d = '';
+    for (var jy = 0; jy < rows; jy++) {
+      pts.push([]);
+      for (var ix = 0; ix < cols; ix++) {
+        var px = ix * 800 / (cols - 1), py = jy * 392 / (rows - 1);
+        if (ix > 0 && ix < cols - 1) px += (r2() - 0.5) * 32;
+        if (jy > 0 && jy < rows - 1) py += (r2() - 0.5) * 30;
+        pts[jy].push([px, py]);
+      }
+    }
+    function lane(a, b) {
+      var mx = (a[0] + b[0]) / 2 + (r2() - 0.5) * 18, my = (a[1] + b[1]) / 2 + (r2() - 0.5) * 18;
+      d += 'M' + a[0].toFixed(1) + ',' + a[1].toFixed(1) + ' Q' + mx.toFixed(1) + ',' + my.toFixed(1) +
+           ' ' + b[0].toFixed(1) + ',' + b[1].toFixed(1) + ' ';
+    }
+    for (jy = 0; jy < rows; jy++) {
+      for (ix = 0; ix < cols; ix++) {
+        if (ix < cols - 1 && r2() > 0.22) lane(pts[jy][ix], pts[jy][ix + 1]);
+        if (jy < rows - 1 && r2() > 0.22) lane(pts[jy][ix], pts[jy + 1][ix]);
+        if (r2() < 0.3) {
+          var q = pts[jy][ix];
+          lane(q, [q[0] + (r2() - 0.5) * 44, Math.min(388, Math.max(4, q[1] + (r2() - 0.5) * 44))]);
+        }
+      }
+    }
+    document.getElementById('ba-lanes').setAttribute('d', d);
+
+    var range = ba.querySelector('input');
+    function setPos(v) {
+      v = Math.max(0, Math.min(100, v));
+      ba.style.setProperty('--pos', v + '%');
+      range.value = Math.round(v);
+    }
+    function fromPointer(e) {
+      var box = ba.getBoundingClientRect();
+      setPos((e.clientX - box.left) / box.width * 100);
+    }
+    var dragging = false;
+    ba.addEventListener('pointerdown', function (e) {
+      dragging = true;
+      ba.setPointerCapture(e.pointerId);
+      fromPointer(e);
+    });
+    ba.addEventListener('pointermove', function (e) { if (dragging) fromPointer(e); });
+    ba.addEventListener('pointerup', function () { dragging = false; });
+    ba.addEventListener('pointercancel', function () { dragging = false; });
+    range.addEventListener('input', function () { setPos(+range.value); });
+    setPos(42);
+  }
+})();
+</script>
 
 </body>
 </html>
