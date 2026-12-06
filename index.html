@@ -485,10 +485,10 @@
   .ba {
     --pos: 42%;
     position: relative;
-    aspect-ratio: 800 / 440;
+    aspect-ratio: 3100 / 2000;
     overflow: hidden;
     border: 1px solid var(--rule);
-    background: var(--m-block);
+    background: #fbfaf6;
     touch-action: pan-y;
     cursor: ew-resize;
     user-select: none;
@@ -497,9 +497,7 @@
   .ba svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   .ba-before { display: none; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
   .js .ba-before { display: block; }
-  .ba-street { stroke: var(--m-city); fill: none; stroke-linecap: round; }
-  .ba-open { fill: var(--m-city); }
-  .ba-label { font: 600 21px var(--sans); fill: var(--m-ink); paint-order: stroke; stroke: var(--m-block); stroke-width: 5px; stroke-linejoin: round; }
+  .ba-label { font: 700 78px var(--sans); fill: #2a221c; paint-order: stroke; stroke: #fbf6ea; stroke-width: 22px; stroke-linejoin: round; }
   .ba-heads {
     display: flex;
     justify-content: space-between;
@@ -750,54 +748,29 @@
     <p>The winding lanes of the Ottoman city were replaced by a grid of straight streets, diagonals, and squares arranged to frame the city's Byzantine churches. The old east to west road, the Via Egnatia, kept its course. At right angles to it H&eacute;brard drew a grand new axis running from the sea up toward the hill: the avenue and square that today carry the name of Aristotle. He is said to have modeled the square on the Piazzetta in Venice.<sup><a href="#n17" id="r17">17</a></sup></p>
 
     <figure>
-      <div class="ba-heads" aria-hidden="true"><span class="l">&larr; Before the fire</span><span>The 1918 plan &rarr;</span></div>
+      <div class="ba-heads" aria-hidden="true"><span class="l">&larr; The city in 1917</span><span>The new plan &rarr;</span></div>
       <div class="ba" id="ba">
-        <svg class="ba-after" viewBox="0 0 800 440" preserveAspectRatio="none" role="img" aria-label="Diagram of the 1918 plan for the city center: a regular grid of streets, a wide central axis running from a square on the seafront up across the Via Egnatia to a planned civic square, a diagonal avenue, and open squares around Hagia Sophia and Saint Demetrios.">
-          <rect width="800" height="440" fill="var(--m-block)"/>
-          <g class="ba-street" stroke-width="6">
-            <path d="M0,40 H800 M0,95 H800 M0,214 H800 M0,335 H800"/>
-            <path d="M50,0 V392 M100,0 V392 M150,0 V392 M200,0 V392 M250,0 V392 M300,0 V392 M350,0 V392 M450,0 V392 M500,0 V392 M550,0 V392 M600,0 V392 M650,0 V392 M700,0 V392 M750,0 V392"/>
-            <path d="M640,262 L800,372" stroke-width="8"/>
-          </g>
-          <rect class="ba-open" x="560" y="200" width="80" height="62"/>
-          <rect class="ba-open" x="420" y="18" width="80" height="54"/>
-          <rect class="ba-open" x="344" y="318" width="112" height="74"/>
-          <rect x="344" y="62" width="112" height="88" fill="var(--m-city)" fill-opacity="0.55" stroke="var(--ember)" stroke-width="2.5" stroke-dasharray="7 6"/>
-          <g class="ba-street">
-            <path d="M0,278 H800" stroke-width="9"/>
-            <path d="M0,150 H800" stroke-width="12"/>
-            <path d="M400,150 V392" stroke-width="24"/>
-            <path d="M0,392 H800" stroke-width="10"/>
-          </g>
-          <rect y="397" width="800" height="43" fill="var(--m-sea)"/>
-          <circle class="fm-dot" cx="600" cy="231" r="6"/>
-          <circle class="fm-dot" cx="460" cy="45" r="6"/>
-          <text class="ba-label" x="14" y="140">Via Egnatia</text>
-          <text class="ba-label" x="614" y="238">Hagia Sophia</text>
-          <text class="ba-label" x="474" y="52">Saint Demetrios</text>
-          <text class="ba-label" x="420" y="262">New central axis</text>
-          <text class="ba-label" x="466" y="116">Civic square, never built</text>
+        <svg class="ba-after" viewBox="0 0 3100 2000" preserveAspectRatio="none" role="img" aria-label="Ernest Hebrard's plan for the new city center: a regular grid of streets, with a wide central axis running from a square on the seafront up across the Via Egnatia to a monumental civic square, and diagonal avenues linking round plazas.">
+          <image href="images/hebrard-plan-1918.jpg" width="3100" height="2000" preserveAspectRatio="none"/>
+          <text class="ba-label" x="150" y="855">Via Egnatia</text>
+          <text class="ba-label" x="1600" y="1290">New central axis</text>
+          <text class="ba-label" x="1700" y="640">Civic square, never built</text>
+          <text class="ba-label" x="2790" y="1790" text-anchor="end">White Tower</text>
+          <circle cx="2030" cy="1110" r="26" fill="none" stroke="#a8341a" stroke-width="9"/>
+          <text class="ba-label" x="2080" y="1085">Hagia Sophia</text>
         </svg>
-        <svg class="ba-before" viewBox="0 0 800 440" preserveAspectRatio="none" aria-hidden="true">
-          <rect width="800" height="440" fill="var(--m-block)"/>
-          <path id="ba-lanes" class="ba-street" stroke-width="3.2" d=""/>
-          <g class="ba-street">
-            <path d="M0,150 H800" stroke-width="7"/>
-            <path d="M0,392 H800" stroke-width="7"/>
-          </g>
-          <rect y="397" width="800" height="43" fill="var(--m-sea)"/>
-          <circle class="fm-dot" cx="600" cy="231" r="6"/>
-          <circle class="fm-dot" cx="460" cy="45" r="6"/>
-          <circle class="fm-dot" cx="300" cy="185" r="6"/>
-          <text class="ba-label" x="14" y="140">Via Egnatia</text>
-          <text class="ba-label" x="614" y="238">Hagia Sophia</text>
-          <text class="ba-label" x="474" y="52">Saint Demetrios</text>
-          <text class="ba-label" x="286" y="192" text-anchor="end">Bazaar</text>
+        <svg class="ba-before" viewBox="0 0 3100 2000" preserveAspectRatio="none" aria-hidden="true">
+          <rect width="3100" height="2000" fill="#fbfaf6"/>
+          <image href="images/fire-map-1917.jpg" width="685" height="761" preserveAspectRatio="none" transform="matrix(6.122 3.466 -3.501 6.576 1258.6 -2788.7)"/>
+          <text class="ba-label" x="150" y="855">Via Egnatia</text>
+          <text class="ba-label" x="2790" y="1790" text-anchor="end">White Tower</text>
+          <circle cx="2030" cy="1110" r="26" fill="none" stroke="#a8341a" stroke-width="9"/>
+          <text class="ba-label" x="2080" y="1085">Hagia Sophia</text>
         </svg>
         <div class="ba-handle"></div>
-        <input type="range" min="0" max="100" value="50" step="1" aria-label="Slide between the street pattern before the fire and the 1918 plan">
+        <input type="range" min="0" max="100" value="42" step="1" aria-label="Slide between the 1917 map of the burned city and the plan for the new one">
       </div>
-      <figcaption>Drag the handle to compare. This is a simplified diagram, not a survey: the left side shows the kind of irregular lanes that filled the center before the fire, and the right side shows the main lines of H&eacute;brard's plan, with the sea at the bottom.</figcaption>
+      <figcaption>Drag the handle to compare two real maps of the same ground. Left: a French map printed in 1917, with the burned quarters in black. Right: the plan for the new city drawn by H&eacute;brard's commission. The 1917 map has been rotated and scaled to sit over the plan, so the match is approximate. Both via Wikimedia Commons (public domain): <a href="https://commons.wikimedia.org/wiki/File:Thessaloniki_Fire_1917_Map.jpg">1917 map</a>, <a href="https://commons.wikimedia.org/wiki/File:ThessaloniqueH%C3%A9brard.PNG">H&eacute;brard plan</a>.</figcaption>
     </figure>
 
     <figure>
@@ -1124,34 +1097,6 @@
   /* ---------- 3. The before and after slider ---------- */
   var ba = document.getElementById('ba');
   if (ba) {
-    // Draw an irregular web of lanes for the "before" side.
-    var r2 = rng(1430), cols = 19, rows = 10, pts = [], d = '';
-    for (var jy = 0; jy < rows; jy++) {
-      pts.push([]);
-      for (var ix = 0; ix < cols; ix++) {
-        var px = ix * 800 / (cols - 1), py = jy * 392 / (rows - 1);
-        if (ix > 0 && ix < cols - 1) px += (r2() - 0.5) * 32;
-        if (jy > 0 && jy < rows - 1) py += (r2() - 0.5) * 30;
-        pts[jy].push([px, py]);
-      }
-    }
-    function lane(a, b) {
-      var mx = (a[0] + b[0]) / 2 + (r2() - 0.5) * 18, my = (a[1] + b[1]) / 2 + (r2() - 0.5) * 18;
-      d += 'M' + a[0].toFixed(1) + ',' + a[1].toFixed(1) + ' Q' + mx.toFixed(1) + ',' + my.toFixed(1) +
-           ' ' + b[0].toFixed(1) + ',' + b[1].toFixed(1) + ' ';
-    }
-    for (jy = 0; jy < rows; jy++) {
-      for (ix = 0; ix < cols; ix++) {
-        if (ix < cols - 1 && r2() > 0.22) lane(pts[jy][ix], pts[jy][ix + 1]);
-        if (jy < rows - 1 && r2() > 0.22) lane(pts[jy][ix], pts[jy + 1][ix]);
-        if (r2() < 0.3) {
-          var q = pts[jy][ix];
-          lane(q, [q[0] + (r2() - 0.5) * 44, Math.min(388, Math.max(4, q[1] + (r2() - 0.5) * 44))]);
-        }
-      }
-    }
-    document.getElementById('ba-lanes').setAttribute('d', d);
-
     var range = ba.querySelector('input');
     function setPos(v) {
       v = Math.max(0, Math.min(100, v));
